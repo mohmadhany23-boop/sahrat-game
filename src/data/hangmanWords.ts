@@ -1,0 +1,193 @@
+export type HangmanCategoryId =
+  | 'all'
+  | 'food'
+  | 'animals'
+  | 'places'
+  | 'movies'
+  | 'objects'
+  | 'proverbs';
+
+export interface HangmanCategory {
+  id: Exclude<HangmanCategoryId, 'all'>;
+  name: string;
+}
+
+export interface HangmanWordItem {
+  id: string;
+  word: string;
+  clue: string;
+  categoryId: Exclude<HangmanCategoryId, 'all'>;
+}
+
+export const HANGMAN_CATEGORIES: HangmanCategory[] = [
+  { id: 'food', name: 'أكلات ومشروبات' },
+  { id: 'animals', name: 'حيوانات وطيور' },
+  { id: 'places', name: 'بلاد ومعالم' },
+  { id: 'movies', name: 'أفلام وفن' },
+  { id: 'objects', name: 'جماد وأدوات' },
+  { id: 'proverbs', name: 'كلمات وتراث' },
+];
+
+export const HANGMAN_WORDS: HangmanWordItem[] = [
+  // أكلات ومشروبات
+  { id: 'hm_f1', word: 'كشري', clue: 'أشهر أكلة مصرية شعبية بالدقة والشطة', categoryId: 'food' },
+  { id: 'hm_f2', word: 'ملوخية', clue: 'طبق أخضر بيتطش بالتوم والكزبرة', categoryId: 'food' },
+  { id: 'hm_f3', word: 'طعمية', clue: 'فلافل مصرية مقرمشة بالفول المدشوش', categoryId: 'food' },
+  { id: 'hm_f4', word: 'حواوشي', clue: 'عيش بلدي محشي لحمة مفرومة ومتبل', categoryId: 'food' },
+  { id: 'hm_f5', word: 'مسقعة', clue: 'باذنجان مقلي بالصلصة والتوم', categoryId: 'food' },
+  { id: 'hm_f6', word: 'بسبوسة', clue: 'حلويات شرقية بالسميد والشربات', categoryId: 'food' },
+  { id: 'hm_f7', word: 'كنافة', clue: 'تاج حلويات رمضان بالقشطة أو المانجا', categoryId: 'food' },
+  { id: 'hm_f8', word: 'قطايف', clue: 'عجينة رمضانية محشية مكسرات ومقلية', categoryId: 'food' },
+  { id: 'hm_f9', word: 'كوارع', clue: 'فتة تقيلة محبوبة في العيد والمناسبات', categoryId: 'food' },
+  { id: 'hm_f10', word: 'محشي', clue: 'ورق عنب أو كرنب ملفوف برز وخلطة', categoryId: 'food' },
+  { id: 'hm_f11', word: 'ممبار', clue: 'أكلة شعبية محشية رز ومتحمرة', categoryId: 'food' },
+  { id: 'hm_f12', word: 'شاورما', clue: 'سندوتش سوري أو مصري بالتومية', categoryId: 'food' },
+  { id: 'hm_f13', word: 'عرقسوس', clue: 'مشروب رمضاني أسود رغوته بيضا', categoryId: 'food' },
+  { id: 'hm_f14', word: 'سحلب', clue: 'مشروب شتوي دافي بالمكسرات والقرفة', categoryId: 'food' },
+  { id: 'hm_f15', word: 'ترمس', clue: 'تسالي العيد الأصفر بالليمون والكمون', categoryId: 'food' },
+  { id: 'hm_f16', word: 'فطير مشلتت', clue: 'فطيرة ريفية مورقة بالسمنة والعسل', categoryId: 'food' },
+  { id: 'hm_f17', word: 'ام علي', clue: 'طاجن حلويات سخن باللبن والقشطة', categoryId: 'food' },
+  { id: 'hm_f18', word: 'بقلاوة', clue: 'جلاش مقرمش بالمكسرات والشربات', categoryId: 'food' },
+  { id: 'hm_f19', word: 'قصب', clue: 'عصير مصري منعش في كل شارع', categoryId: 'food' },
+  { id: 'hm_f20', word: 'بامية', clue: 'طاجن باللحمة الضاني وعصرة ليمون', categoryId: 'food' },
+  { id: 'hm_f21', word: 'سبانخ', clue: 'خضار شتوي بالرز والصلصة', categoryId: 'food' },
+  { id: 'hm_f22', word: 'كباب', clue: 'مشويات على الفحم مع طحينة', categoryId: 'food' },
+  { id: 'hm_f23', word: 'كفتة', clue: 'لحمة متسيخة على الفحم', categoryId: 'food' },
+  { id: 'hm_f24', word: 'حلبسة', clue: 'حمص الشام المشطشط على الكورنيش', categoryId: 'food' },
+  { id: 'hm_f25', word: 'بطاطا', clue: 'بتتشوي على عربية في ليالي الشتاء', categoryId: 'food' },
+  { id: 'hm_f26', word: 'زلابية', clue: 'كور عجين مقلية بالسكر أو الشيكولاتة', categoryId: 'food' },
+
+  // حيوانات وطيور
+  { id: 'hm_a1', word: 'تمساح', clue: 'زاحف ضخم يعيش في بحيرة ناصر', categoryId: 'animals' },
+  { id: 'hm_a2', word: 'فهد', clue: 'أسرع حيوان بري في العالم', categoryId: 'animals' },
+  { id: 'hm_a3', word: 'زرافة', clue: 'صاحبة أطول رقبة في الغابة', categoryId: 'animals' },
+  { id: 'hm_a4', word: 'بطريق', clue: 'طائر يرتدي بدلة سوداء وبيضاء في الجليد', categoryId: 'animals' },
+  { id: 'hm_a5', word: 'دولفين', clue: 'صديق الإنسان الذكي في البحار', categoryId: 'animals' },
+  { id: 'hm_a6', word: 'نعامة', clue: 'أكبر طائر في العالم لكنه لا يطير', categoryId: 'animals' },
+  { id: 'hm_a7', word: 'قنفذ', clue: 'حيوان صغير ظهره مليان أشواك', categoryId: 'animals' },
+  { id: 'hm_a8', word: 'طاووس', clue: 'طائر يتباهى بريشه الملون على شكل مروحة', categoryId: 'animals' },
+  { id: 'hm_a9', word: 'سنجاب', clue: 'يعشق البندق ويتسلق الأشجار بخفة', categoryId: 'animals' },
+  { id: 'hm_a10', word: 'ببغاء', clue: 'طائر ملون يقلد كلام البشر', categoryId: 'animals' },
+  { id: 'hm_a11', word: 'خفاش', clue: 'ثديي يطير ليلًا ويستخدم الصدى', categoryId: 'animals' },
+  { id: 'hm_a12', word: 'حصان', clue: 'رمز الفروسية والسرعة والأصالة', categoryId: 'animals' },
+  { id: 'hm_a13', word: 'كنغر', clue: 'حيوان أسترالي يقفز ويحمل صغيره في جيب', categoryId: 'animals' },
+  { id: 'hm_a14', word: 'غزال', clue: 'حيوان رشيق وسريع الجري في الصحراء', categoryId: 'animals' },
+  { id: 'hm_a15', word: 'فلامنجو', clue: 'طائر وردي طويل الساقين يقف على رجل واحدة', categoryId: 'animals' },
+  { id: 'hm_a16', word: 'أخطبوط', clue: 'كائن بحري ذكي له ثمانية أذرع', categoryId: 'animals' },
+  { id: 'hm_a17', word: 'نمر', clue: 'مفترس مخطط يعيش في الأدغال', categoryId: 'animals' },
+  { id: 'hm_a18', word: 'صقر', clue: 'طائر جارح نظره حاد جدًا', categoryId: 'animals' },
+  { id: 'hm_a19', word: 'سحلية', clue: 'زاحف صغير يتغير لونه أو يختبئ في الشمس', categoryId: 'animals' },
+  { id: 'hm_a20', word: 'باندا', clue: 'دب أبيض وأسود يعشق أكل الخيزران', categoryId: 'animals' },
+  { id: 'hm_a21', word: 'حرباء', clue: 'يتغير لونها حسب المكان اللي واقفة عليه', categoryId: 'animals' },
+  { id: 'hm_a22', word: 'بومة', clue: 'طائر ليلي رأسه بيلف تقريبًا دورة كاملة', categoryId: 'animals' },
+  { id: 'hm_a23', word: 'سلحفاة', clue: 'تمشي ببطء وتحمل بيتها فوق ظهرها', categoryId: 'animals' },
+  { id: 'hm_a24', word: 'ثعلب', clue: 'مشهور بالمكر والذكاء في الحكايات', categoryId: 'animals' },
+  { id: 'hm_a25', word: 'جمل', clue: 'سفينة الصحراء الصبور', categoryId: 'animals' },
+  { id: 'hm_a26', word: 'عصفور', clue: 'يغرد على الشجر أول ما يطلع الصبح', categoryId: 'animals' },
+
+  // بلاد ومعالم
+  { id: 'hm_p1', word: 'الإسكندرية', clue: 'عروس البحر المتوسط ومكتبتها العريقة', categoryId: 'places' },
+  { id: 'hm_p2', word: 'الأقصر', clue: 'تضم ثلث آثار العالم ومعابد الكرنك', categoryId: 'places' },
+  { id: 'hm_p3', word: 'أسوان', clue: 'بوابة الجنوب والسد العالي والنوبة', categoryId: 'places' },
+  { id: 'hm_p4', word: 'شرم الشيخ', clue: 'مدينة السلام والغوص في جنوب سيناء', categoryId: 'places' },
+  { id: 'hm_p5', word: 'بورسعيد', clue: 'مدينة باسلة على مدخل قناة السويس', categoryId: 'places' },
+  { id: 'hm_p6', word: 'الزمالك', clue: 'حي راقٍ في قلب جزيرة وسط النيل', categoryId: 'places' },
+  { id: 'hm_p7', word: 'المعادي', clue: 'حي هادئ مليان شجر وكافيهات قديمة', categoryId: 'places' },
+  { id: 'hm_p8', word: 'الغردقة', clue: 'وجهة سياحية ساحرة على البحر الأحمر', categoryId: 'places' },
+  { id: 'hm_p9', word: 'مطروح', clue: 'شواطئ فيروزية ومغارة عجيبة غرب مصر', categoryId: 'places' },
+  { id: 'hm_p10', word: 'سيوة', clue: 'واحة ساحرة في الصحراء الغربية بعيون المياه', categoryId: 'places' },
+  { id: 'hm_p11', word: 'الفيوم', clue: 'تشتهر بوادي الريان والسواقي السبعة', categoryId: 'places' },
+  { id: 'hm_p12', word: 'المغرب', clue: 'بلد الطاجين والدار البيضاء ومراكش', categoryId: 'places' },
+  { id: 'hm_p13', word: 'اليابان', clue: 'كوكب التكنولوجيا وأزهار الكرز في آسيا', categoryId: 'places' },
+  { id: 'hm_p14', word: 'إيطاليا', clue: 'موطن البيتزا وروما وبرج بيزا', categoryId: 'places' },
+  { id: 'hm_p15', word: 'البرازيل', clue: 'أشهر بلد في كرة القدم والسامبا', categoryId: 'places' },
+  { id: 'hm_p16', word: 'الأهرامات', clue: 'أشهر عجيبة باقية من عجائب الدنيا السبع', categoryId: 'places' },
+  { id: 'hm_p17', word: 'القلعة', clue: 'تقف على جبل المقطم وتطل على القاهرة', categoryId: 'places' },
+  { id: 'hm_p18', word: 'خان الخليلي', clue: 'أعرق سوق تراثي في قلب القاهرة الفاطمية', categoryId: 'places' },
+  { id: 'hm_p19', word: 'دهب', clue: 'مدينة الاسترخاء والبلو هول على خليج العقبة', categoryId: 'places' },
+  { id: 'hm_p20', word: 'بيروت', clue: 'عاصمة لبنان الجميلة على البحر المتوسط', categoryId: 'places' },
+  { id: 'hm_p21', word: 'تونس', clue: 'تونس الخضراء وقرطاج والحمامات', categoryId: 'places' },
+  { id: 'hm_p22', word: 'إسبانيا', clue: 'بلد الأندلس وبرشلونة ومدريد', categoryId: 'places' },
+  { id: 'hm_p23', word: 'فرنسا', clue: 'موطن برج إيفل ومتحف اللوفر', categoryId: 'places' },
+  { id: 'hm_p24', word: 'السعودية', clue: 'تضم الحرمين الشريفين والرياض وجدة', categoryId: 'places' },
+  { id: 'hm_p25', word: 'الإمارات', clue: 'تضم برج خليفة ودبي وأبوظبي', categoryId: 'places' },
+  { id: 'hm_p26', word: 'فلسطين', clue: 'أرض الزيتون والقدس الشريف', categoryId: 'places' },
+
+  // أفلام وفن
+  { id: 'hm_m1', word: 'الناصر صلاح الدين', clue: 'ملحمة تاريخية أخرجها يوسف شاهين', categoryId: 'movies' },
+  { id: 'hm_m2', word: 'إسماعيل ياسين', clue: 'نجم الكوميديا المصري صاحب سلسلة الأفلام الشهيرة', categoryId: 'movies' },
+  { id: 'hm_m3', word: 'عسل أسود', clue: 'فيلم أحمد حلمي عن مصري يرجع بلده بعد غربة', categoryId: 'movies' },
+  { id: 'hm_m4', word: 'الكيت كات', clue: 'تحفة محمود عبد العزيز في دور الشيخ حسني', categoryId: 'movies' },
+  { id: 'hm_m5', word: 'الناظر', clue: 'فيلم علاء ولي الدين والكوميديا المدرسية', categoryId: 'movies' },
+  { id: 'hm_m6', word: 'إكس لارج', clue: 'قصة مجدي الرسام وحبه لدينا الشربيني ودنيا', categoryId: 'movies' },
+  { id: 'hm_m7', word: 'أم كلثوم', clue: 'كوكب الشرق وصاحبة ألف ليلة وليلة', categoryId: 'movies' },
+  { id: 'hm_m8', word: 'عبد الحليم', clue: 'العندليب الأسمر صاحب قارئة الفنجان', categoryId: 'movies' },
+  { id: 'hm_m9', word: 'فيروز', clue: 'جارة القمر وصوت الصباح في كل بيت عربي', categoryId: 'movies' },
+  { id: 'hm_m10', word: 'فؤاد المهندس', clue: 'الأستاذ وصاحب شنبو في المصيدة', categoryId: 'movies' },
+  { id: 'hm_m11', word: 'عادل إمام', clue: 'الزعيم وبطل مدرسة المشاغبين والواد سيد الشغال', categoryId: 'movies' },
+  { id: 'hm_m12', word: 'صعيدي في الجامعة', clue: 'انطلاقة محمد هنيدي السينمائية التاريخية', categoryId: 'movies' },
+  { id: 'hm_m13', word: 'اللمبي', clue: 'أشهر شخصية كوميدية لعبها محمد سعد', categoryId: 'movies' },
+  { id: 'hm_m14', word: 'تيتو', clue: 'فيلم أكشن مؤثر لأحمد السقا وخالد صالح', categoryId: 'movies' },
+  { id: 'hm_m15', word: 'الجزيرة', clue: 'منصور الحفني وأسطورة صعيد مصر', categoryId: 'movies' },
+  { id: 'hm_m16', word: 'الفيل الأزرق', clue: 'رواية وفيلم تشويق نفسي في العباسية', categoryId: 'movies' },
+  { id: 'hm_m17', word: 'أحمد زكي', clue: 'النمر الأسود وعبقري التمثيل المصري', categoryId: 'movies' },
+  { id: 'hm_m18', word: 'سعاد حسني', clue: 'السندريلا وبطلة خلي بالك من زوزو', categoryId: 'movies' },
+  { id: 'hm_m19', word: 'المتزوجون', clue: 'أشهر مسرحية كوميدية عن الجواز في حارة شعبية', categoryId: 'movies' },
+  { id: 'hm_m20', word: 'العيال كبرت', clue: 'مسرحية رمضان الخالدة لعيلة رمضان السكري', categoryId: 'movies' },
+  { id: 'hm_m21', word: 'لن أعيش في جلباب أبي', clue: 'مسلسل عبد الغفور البرعي وفاطمة كشري', categoryId: 'movies' },
+  { id: 'hm_m22', word: 'الكبير أوي', clue: 'مسلسل كوميدي في المزاريطة', categoryId: 'movies' },
+  { id: 'hm_m23', word: 'بوجي وطمطم', clue: 'أشهر عرائس رمضان في طفولة المصريين', categoryId: 'movies' },
+  { id: 'hm_m24', word: 'بكار', clue: 'الولد النوبي ومعزته رشيدة قبل الإفطار', categoryId: 'movies' },
+
+  // جماد وأدوات
+  { id: 'hm_o1', word: 'مفتاح', clue: 'معدن صغير يفتح الأبواب المغلقة', categoryId: 'objects' },
+  { id: 'hm_o2', word: 'نظارة', clue: 'توضع على الأنف لتوضيح الرؤية أو الحماية من الشمس', categoryId: 'objects' },
+  { id: 'hm_o3', word: 'بوصلة', clue: 'تدل المسافر دايمًا على اتجاه الشمال', categoryId: 'objects' },
+  { id: 'hm_o4', word: 'سماعة', clue: 'توصل الصوت أو يكشف بها الدكتور على القلب', categoryId: 'objects' },
+  { id: 'hm_o5', word: 'مظلة', clue: 'شمسية تحميك من المطر أو حر الصيف', categoryId: 'objects' },
+  { id: 'hm_o6', word: 'خزانة', clue: 'دولاب آمن لحفظ الأموال أو الملابس', categoryId: 'objects' },
+  { id: 'hm_o7', word: 'مرآة', clue: 'تعكس صورتك كل ما تقف قدامها', categoryId: 'objects' },
+  { id: 'hm_o8', word: 'مقلمة', clue: 'حقيبة صغيرة لأقلام المدرسة والأستيكة', categoryId: 'objects' },
+  { id: 'hm_o9', word: 'سبورة', clue: 'لوحة في الفصل يشرح عليها المدرس', categoryId: 'objects' },
+  { id: 'hm_o10', word: 'مصباح', clue: 'ينور الضلمة ومرتبط بأسطورة علاء الدين', categoryId: 'objects' },
+  { id: 'hm_o11', word: 'منبه', clue: 'عدو الصباح اللي بيصحيك للشغل', categoryId: 'objects' },
+  { id: 'hm_o12', word: 'كمبيوتر', clue: 'جهاز إلكتروني للشغل والبرمجة والألعاب', categoryId: 'objects' },
+  { id: 'hm_o13', word: 'تلسكوب', clue: 'أداة لرؤية النجوم والكواكب البعيدة', categoryId: 'objects' },
+  { id: 'hm_o14', word: 'مجهر', clue: 'يكبّر الكائنات الدقيقة اللي متتشافش بالعين', categoryId: 'objects' },
+  { id: 'hm_o15', word: 'مروحة', clue: 'تجيب هوا في أيام الصيف الحر', categoryId: 'objects' },
+  { id: 'hm_o16', word: 'بطارية', clue: 'تخزن الطاقة وتشغّل الريموت والموبايل', categoryId: 'objects' },
+  { id: 'hm_o17', word: 'شاحن', clue: 'أكتر حاجة بتضيع أو الناس بتتخانق عليها في البيت', categoryId: 'objects' },
+  { id: 'hm_o18', word: 'كاميرا', clue: 'تلتقط أجمل الذكريات والصور', categoryId: 'objects' },
+  { id: 'hm_o19', word: 'مكواة', clue: 'تفرد الهدوم المكرمشة قبل الخروج', categoryId: 'objects' },
+  { id: 'hm_o20', word: 'مقص', clue: 'أداة لقص الورق أو القماش', categoryId: 'objects' },
+  { id: 'hm_o21', word: 'ترمس شاي', clue: 'يحفظ المشروبات ساخنة في السفر', categoryId: 'objects' },
+  { id: 'hm_o22', word: 'كنبة', clue: 'القطعة الأساسية للانتخة في الصالون', categoryId: 'objects' },
+  { id: 'hm_o23', word: 'سجادة', clue: 'تفرش الأرضية وتدفي المكان', categoryId: 'objects' },
+  { id: 'hm_o24', word: 'طفاية', clue: 'تُستخدم للطوارئ أو لإخماد الحرائق', categoryId: 'objects' },
+
+  // كلمات وتراث
+  { id: 'hm_t1', word: 'فانوس رمضان', clue: 'رمز البهجة والزينة في شوارع مصر', categoryId: 'proverbs' },
+  { id: 'hm_t2', word: 'مسحراتي', clue: 'يمشي بطبلته قبل الفجر يصحي النايمين', categoryId: 'proverbs' },
+  { id: 'hm_t3', word: 'أراجوز', clue: 'دمية شعبية قديمة في الموالد بصوته المميز', categoryId: 'proverbs' },
+  { id: 'hm_t4', word: 'الربابة', clue: 'آلة وترية شعبية في السيرة الهلالية', categoryId: 'proverbs' },
+  { id: 'hm_t5', word: 'قهوة بلدي', clue: 'مكان اللمة والدومينو والطاولة والشاي في الخمسينة', categoryId: 'proverbs' },
+  { id: 'hm_t6', word: 'عروسة المولد', clue: 'حلوى مزينة بالورق الملون في المولد النبوي', categoryId: 'proverbs' },
+  { id: 'hm_t7', word: 'شم النسيم', clue: 'أقدم عيد ربيعي مصري بالبيض الملون والفسيخ', categoryId: 'proverbs' },
+  { id: 'hm_t8', word: 'زغروطة', clue: 'صوت الفرحة المصري في الأفراح والنجاح', categoryId: 'proverbs' },
+  { id: 'hm_t9', word: 'سبع صنايع', clue: 'مثل شعبي عن الشخص متعدد المواهب', categoryId: 'proverbs' },
+  { id: 'hm_t10', word: 'البركة في القليل', clue: 'حكمة مصرية عن الرضا والرزق', categoryId: 'proverbs' },
+  { id: 'hm_t11', word: 'ميكروباص', clue: 'أشهر مواصلة سريعة ليها إشارات إيد خاصة', categoryId: 'proverbs' },
+  { id: 'hm_t12', word: 'نيل القاهرة', clue: 'شريان الحياة وأحلى تمشية بالليل', categoryId: 'proverbs' },
+  { id: 'hm_t13', word: 'فلوكة', clue: 'مركب شراعي هادئ في نيل القاهرة أو أسوان', categoryId: 'proverbs' },
+  { id: 'hm_t14', word: 'حنطور', clue: 'عربة تجرها الخيول على كورنيش الإسكندرية والأقصر', categoryId: 'proverbs' },
+  { id: 'hm_t15', word: 'طاولة محبوسة', clue: 'أشهر لعبة زهر في القهاوي المصرية', categoryId: 'proverbs' },
+  { id: 'hm_t16', word: 'دومينو', clue: 'بلاطات بيضاء بنقط سوداء تخبط على الترابيزة', categoryId: 'proverbs' },
+  { id: 'hm_t17', word: 'الخطاط', clue: 'فنان يكتب اللوحات بالخط العربي الأصيل', categoryId: 'proverbs' },
+  { id: 'hm_t18', word: 'مندرة', clue: 'غرفة استقبال الضيوف في الريف والصعيد', categoryId: 'proverbs' },
+  { id: 'hm_t19', word: 'طبلة بلدي', clue: 'تضبط الإيقاع وتفرح المعازيم في أي فرح', categoryId: 'proverbs' },
+  { id: 'hm_t20', word: 'كارت شحن', clue: 'كان يتخربش بالعملة المعدنية زمان', categoryId: 'proverbs' },
+  { id: 'hm_t21', word: 'أتوبيس', clue: 'مواصلة جماعية كبيرة من زمان أو اسم لعبة سريعة', categoryId: 'proverbs' },
+  { id: 'hm_t22', word: 'سبت العمارة', clue: 'يتدلى من البلكونة بالحبل ليجلب الطلبات', categoryId: 'proverbs' },
+  { id: 'hm_t23', word: 'صينية شاي', clue: 'واجب الضيافة الأول لما أي ضيف يرن الجرس', categoryId: 'proverbs' },
+  { id: 'hm_t24', word: 'مظاهرة فرح', clue: 'أجواء السهرة لما الفريق يكسب أو الفرح يولع', categoryId: 'proverbs' },
+];

@@ -1,0 +1,6 @@
+{
+  "name": "سهرات | SAHRAT",
+  "description": "تطبيق ألعاب جماعية مصرية للتجمعات والسهرات بهاتف واحد: الجاسوس، الحرامي والملك، أسرع، ومين المجرم؟",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
